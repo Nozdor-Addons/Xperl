@@ -3,7 +3,7 @@
 -- License: GNU GPL v3, 29 June 2007 (see LICENSE.txt)
 
 local XPerl_Raid_Events = {}
-local RaidGroupCounts = {0,0,0,0,0,0,0,0,0,0}
+local RaidGroupCounts = {0,0,0,0,0,0,0,0,0,0,0,0}
 local myGroup = 0
 local FrameArray = {}		-- List of raid frames indexed by raid ID
 local RaidPositions = {}	-- Back-matching of unit names to raid ID
@@ -55,10 +55,14 @@ XPerl_Roster = {}
 local localGroups = LOCALIZED_CLASS_NAMES_MALE
 local WoWclassCount = 0
 for k,v in pairs(localGroups) do WoWclassCount = WoWclassCount + 1 end
+for _,k in ipairs({"DEMONHUNTER", "MONK"}) do
+	if (not rawget(localGroups, k)) then WoWclassCount = WoWclassCount + 1 end
+end
 
 local resSpells  = {
 	[GetSpellInfo(2006)] = true,			-- Resurrection
 	[GetSpellInfo(2008)] = true,			-- Ancestral Spirit
+	[GetSpellInfo(115178) or "Resuscitate"] = true,	-- Resuscitate (monk)
 	[GetSpellInfo(20484)] = true,			-- Rebirth
 	[GetSpellInfo(7328)] = true,			-- Redemption
 	[GetSpellInfo(50769)] = true,			-- Revive
@@ -1557,7 +1561,7 @@ local function SetRaidRoster()
 	RaidPositions = new()
 
 	del(RaidGroupCounts)
-	RaidGroupCounts = new(0,0,0,0,0,0,0,0,0,0)
+	RaidGroupCounts = new(0,0,0,0,0,0,0,0,0,0,0,0)
 
 	for i = 1,GetNumRaidMembers() do
 		local name, rank, group, level, class, fileName = GetRaidRosterInfo(i)
@@ -1825,7 +1829,7 @@ function XPerl_ToggleRaidSort(New)
 end
 
 -- GetCombatRezzerList()
-local normalRezzers = {PRIEST = true, SHAMAN = true, PALADIN = true}
+local normalRezzers = {PRIEST = true, SHAMAN = true, PALADIN = true, MONK = true}
 local function GetCombatRezzerList()
 
 	local anyCombat = 0
@@ -1854,7 +1858,7 @@ local function GetCombatRezzerList()
 
 				local good
 				if (not UnitAffectingCombat(raidid)) then
-					if (fileName == "PRIEST" or fileName == "SHAMAN" or fileName == "PALADIN") then
+					if (fileName == "PRIEST" or fileName == "SHAMAN" or fileName == "PALADIN" or fileName == "MONK") then
 						tinsert(ret, {["name"] = name, class = fileName, cd = 0})
 					end
 				else
@@ -2086,6 +2090,8 @@ function XPerl_Raid_ChangeAttributes()
 		return {
 			{enable = true, name = "WARRIOR"},
 			{enable = true, name = "DEATHKNIGHT"},
+			{enable = true, name = "DEMONHUNTER"},
+			{enable = true, name = "MONK"},
 			{enable = true, name = "ROGUE"},
 			{enable = true, name = "HUNTER"},
 			{enable = true, name = "MAGE"},
