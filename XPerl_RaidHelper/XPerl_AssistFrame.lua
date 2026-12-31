@@ -425,7 +425,7 @@ local function XPerl_AddEnemy(anyEnemy, FoundEnemy, name)
 	return false
 end
 
-local HealerClasses = {PRIEST = true, SHAMAN = true, PALADIN = true, DRUID = true}
+local HealerClasses = {PRIEST = true, SHAMAN = true, PALADIN = true, DRUID = true, MONK = true}
 
 -- XPerl_UpdateAssists
 function XPerl_UpdateAssists()

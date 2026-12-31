@@ -9,14 +9,19 @@ function XPerl_CheckRaidClasses(raid)
 	if (type(raid) ~= "table" or type(raid.class) ~= "table") then
 		return
 	end
-	for i,info in pairs(raid.class) do
-		if (type(info) == "table" and info.name == "DEMONHUNTER") then
-			return
+	for _,class in ipairs({"DEMONHUNTER", "MONK"}) do
+		local found
+		for i,info in pairs(raid.class) do
+			if (type(info) == "table" and info.name == class) then
+				found = true
+			end
 		end
-	end
-	tinsert(raid.class, {enable = 1, name = "DEMONHUNTER"})
-	if (type(raid.group) == "table" and not raid.group[#raid.class]) then
-		raid.group[#raid.class] = 1
+		if (not found) then
+			tinsert(raid.class, {enable = 1, name = class})
+			if (type(raid.group) == "table" and not raid.group[#raid.class]) then
+				raid.group[#raid.class] = 1
+			end
+		end
 	end
 end
 
@@ -1523,6 +1528,15 @@ function XPerl_DebufHighlightInit()
 			end
 			return Curses.Magic or show
 		end
+
+	elseif (playerClass == "MONK") then
+		getShow = function(Curses)
+			local show
+			if (not conf.highlightDebuffs.class) then
+				show = Curses.Magic or Curses.Curse or Curses.Poison or Curses.Disease
+			end
+			return Curses.Magic or Curses.Poison or Curses.Disease or show
+		end
 	else
 		getShow = function(Curses)
 			return Curses.Magic or Curses.Curse or Curses.Poison or Curses.Disease
@@ -1999,6 +2013,9 @@ end
 for _, names in ipairs({LOCALIZED_CLASS_NAMES_MALE, LOCALIZED_CLASS_NAMES_FEMALE}) do
 	if (names.DEMONHUNTER) then
 		colourList[names.DEMONHUNTER] = "DEMONHUNTER"
+	end
+	if (names.MONK) then
+		colourList[names.MONK] = "MONK"
 	end
 end
 

@@ -662,7 +662,7 @@ function cast:Vars()
 	end
 
 	if (type(config.classes) ~= "table") then
-		config.classes = {PRIEST = true, DRUID = true, SHAMAN = true, PALADIN = true}
+		config.classes = {PRIEST = true, DRUID = true, SHAMAN = true, PALADIN = true, MONK = true}
 	end
 
 	DefaultVar("UnitWidth", 120)
@@ -708,7 +708,7 @@ function cast:Init()
 	self.area:SetAttribute("templateType", "Button")
 	self.area:SetAttribute("sortOrder", "NAME")
 	self.area:SetAttribute("groupBy", "CLASS")		-- For API version 20003
-	self.area:SetAttribute("groupingOrder", "PRIEST,DRUID,SHAMAN,PALADIN,MAGE,WARLOCK,HUNTER,ROGUE,WARRIOR,DEATHKNIGHT,DEMONHUNTER")
+	self.area:SetAttribute("groupingOrder", "PRIEST,DRUID,SHAMAN,PALADIN,MAGE,WARLOCK,HUNTER,ROGUE,WARRIOR,DEATHKNIGHT,DEMONHUNTER,MONK")
 
 	self.area.initialConfigFunction = function(self)
 		-- This is the only place we're allowed to set attributes whilst in combat

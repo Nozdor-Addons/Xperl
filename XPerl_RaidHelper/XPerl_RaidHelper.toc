@@ -16,5 +16,6 @@
 ## X-Curse-Project-ID: xperl
 ## X-Curse-Repository-ID: wow/xperl/mainline
 ## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 XPerl_RaidHelper.xml
 XPerl_AssistFrame.xml
